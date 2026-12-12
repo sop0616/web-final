@@ -107,3 +107,19 @@ document.getElementById("loadBoxoffice").addEventListener("click", async () => {
         result.textContent = "영화 정보를 불러오지 못했습니다.";
     }
 });
+const recommendations = {
+    action: ["존 윅", "탑건: 매버릭", "미션 임파서블"],
+    romance: ["어바웃 타임", "라라랜드", "노트북"],
+    comedy: ["극한직업", "스물", "나 홀로 집에"],
+    horror: ["곤지암", "컨저링", "겟 아웃"],
+    animation: ["인사이드 아웃", "코코", "주토피아"]
+};
+
+document.getElementById("recommend").addEventListener("click", () => {
+    const genre = document.getElementById("genre").value;
+    const list = recommendations[genre];
+    const movie = list[Math.floor(Math.random() * list.length)];
+
+    document.getElementById("recommendResult").textContent =
+        "오늘의 추천 영화: " + movie;
+});
