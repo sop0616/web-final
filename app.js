@@ -67,3 +67,43 @@ document.getElementById("theme").addEventListener("click",() => {
   localStorage.setItem("theme",document.body.classList.contains("light") ? "light" : "dark");
 });
 refresh();
+document.getElementById("loadBoxoffice").addEventListener("click", async () => {
+    const key = document.getElementById("kobisKey").value.trim();
+    const result = document.getElementById("boxofficeResult");
+
+    if (!key) {
+        result.textContent = "API 키를 입력해 주세요.";
+        return;
+    }
+
+    const date = new Date();
+    date.setDate(date.getDate() - 1);
+
+    const targetDt =
+        String(date.getFullYear()) +
+        String(date.getMonth() + 1).padStart(2, "0") +
+        String(date.getDate()).padStart(2, "0");
+
+    const url =
+        "https://www.kobis.or.kr/kobisopenapi/webservice/rest/boxoffice/searchDailyBoxOfficeList.json?key=" +
+        encodeURIComponent(key) + "&targetDt=" + targetDt;
+
+    result.textContent = "영화 순위를 불러오는 중입니다.";
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("요청 실패");
+        const data = await response.json();
+        const movies = data.boxOfficeResult.dailyBoxOfficeList;
+
+        result.replaceChildren();
+
+        movies.forEach(movie => {
+            const p = document.createElement("p");
+            p.textContent = movie.rank + "위. " + movie.movieNm;
+            result.appendChild(p);
+        });
+    } catch (error) {
+        result.textContent = "영화 정보를 불러오지 못했습니다.";
+    }
+});
