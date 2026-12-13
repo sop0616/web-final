@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>영화 보드 | CINEMA CLUB</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="site-header"><a class="brand" href="index.html">🎬 CINEMA CLUB</a><nav><a href="#board">MOVIE BOARD</a><button id="theme" type="button">화면 모드</button></nav></header>
+<header class="site-header"><a class="brand" href="index.html">🎬 CINEMA CLUB</a><nav><a href="#board">보드</a>
+<a href="#liveBoxoffice">박스오피스</a>
+<a href="#plusOne">내플러스원</a><button id="theme" type="button">화면 모드</button></nav></header>
 <section class="hero"><div class="hero-content"><p>YOUR NEXT FAVORITE FILM</p><h1>영화가 남긴<br><span>작은 우주</span></h1><p>좋아하는 영화부터 오늘의 극장가까지, 나만의 영화 보드를 만나보세요.</p><a href="#board">영화 둘러보기 ↓</a></div></section>
 <main class="container"><div class="toolbar"><input id="q" type="search" placeholder="영화 제목 검색" aria-label="영화 제목 검색"><fieldset id="typeFilter"><legend>보기</legend><label><input type="radio" name="type" value="all" checked> 전체</label><label><input type="radio" name="type" value="mine"> 내 영화</label><label><input type="radio" name="type" value="boxoffice"> 박스오피스</label></fieldset><label for="sort">정렬</label><select id="sort"><option value="rating">평점순</option><option value="year">최신 개봉순</option><option value="title">제목 가나다순</option></select><p><span id="count"></span>, 찜 <span id="likeCount">0</span>편</p></div>
   <section class="board" id="board"></section>
